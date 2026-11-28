@@ -129,3 +129,11 @@ Teardown: `docs/DRIK_PANCHANG_TEARDOWN.md`.
 - [ ] **Merge decision.** The new look lives on the `drik-style-ui` branch; `main` and the tag `pre-drik-ui` are the version before it. To keep it: merge the branch into main. To undo: stay on main, or `git checkout pre-drik-ui`. In the app, Settings → रंग-रूप (Look) → रात्रि (Night) brings back the old dark screens without reinstalling.
 - [ ] **Not restyled yet:** the PDF kundli (it has its own colours) and dialogs and pickers, which use Material defaults on cream.
 - [ ] **[astrologer]** Ask if he prefers Saffron or Night, and whether the text is large enough.
+
+## Astrologer feedback, round 1 (2026-11-28)
+- [x] **"Antardasha is missing."** They were there but only appeared after tapping a mahadasha. The Dasha tab now opens on an antardasha table (every mahadasha with all its antardashas, AstroSage/almanac layout) with the running maha → prana chain in a card on top. The PDF now also prints Yogini and Chara antardashas.
+- [ ] **[phone] Look at the new Dasha tab, Varshphal tab and upagraha/arudha charts on the Moto** (built and unit-tested on the PC only; the phone was busy/disconnected).
+- [ ] **Dasha dates are ~5 days from AstroSage for GoldenMumbai** (Mercury ends 16/01/1951 here, 21/01/1951 there). Known: AstroSage's Moon is ~40″ off Swiss Ephemeris (see DIVERGENCES.md, "Dasha balance"). The astrologer may notice; explain if asked.
+- [ ] **Varshphal, part 2.** Built: varsha pravesh, varsha kundli, Muntha, Panchadhikari, Mudda dasha. Not built: Varshesh (needs Tajik Panchavargiya bala), Tajik aspects and yogas, sahams, Harsha bala. **[phone]** Compare pravesh time, Muntha and Mudda dates with AstroSage's Varshphal screens. Mudda dasha starts at the pravesh with full periods (lord = Vimshottari lord of janma nakshatra + age); some software applies a birth balance instead.
+- [ ] **Lal Kitab** (AstroSage has a whole module: Lal Kitab kundli, debts/rin, remedies). Not started. **[astrologer]** ask whether he uses it.
+- [ ] **Remedies** (AstroSage: gemstone, rudraksha). Not started; predictive text, ask first. **[astrologer]**
