@@ -204,7 +204,7 @@ class _PanchangPageState extends State<PanchangPage> {
           ),
         const SizedBox(height: 4),
         SizedBox(
-          height: 104,
+          height: 94,
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: [
