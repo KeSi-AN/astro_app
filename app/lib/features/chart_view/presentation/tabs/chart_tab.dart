@@ -2,6 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jyotish_core/jyotish_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../chart_sections.dart';
+
 import '../../../../l10n/l10n.dart';
 import '../../../settings/settings.dart';
 import '../../domain/chart_plate.dart';
@@ -152,6 +154,9 @@ class _ChartTabState extends State<ChartTab>
         ),
         const SizedBox(height: 8),
         Text(l10n.chartLegend, style: small),
+        const SizedBox(height: 10),
+        const SectionGrid(),
+        const Divider(height: 20),
         if (savable)
           SwitchListTile(
             contentPadding: EdgeInsets.zero,

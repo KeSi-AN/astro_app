@@ -5,6 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:jyotish_core/jyotish_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/icons.dart';
+
 import '../../app/services.dart';
 import '../../app/theme.dart';
 import '../../core/format/formatters.dart';
@@ -201,30 +203,35 @@ class _PanchangPageState extends State<PanchangPage> {
             ),
           ),
         const SizedBox(height: 4),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final (s, label) in [
-              (_Sec.day, l10n.secToday),
-              (_Sec.hora, l10n.secHora),
-              (_Sec.chogadia, l10n.secChogadia),
-              (_Sec.gowri, l10n.secGowri),
-              (_Sec.muhurta, l10n.secMuhurta),
-              (_Sec.lagna, l10n.secLagnaTable),
-              (_Sec.panchakaRahita, l10n.secPanchakaRahita),
-              (_Sec.bala, l10n.secBala),
-              (_Sec.panchakBhadra, l10n.secPanchakBhadra),
-              (_Sec.vrat, l10n.secVrat),
-              (_Sec.festivals, l10n.secFestivals),
-              (_Sec.eclipses, l10n.secEclipses),
-            ])
-              ChoiceChip(
-                label: Text(label),
-                selected: _sec == s,
-                onSelected: (_) => setState(() => _sec = s),
-              ),
-          ],
+        SizedBox(
+          height: 104,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: [
+              for (final (sec, glyph, label) in [
+                (_Sec.day, Icons.wb_twilight, l10n.secToday),
+                (_Sec.hora, Icons.schedule, l10n.secHora),
+                (_Sec.chogadia, Icons.timelapse, l10n.secChogadia),
+                (_Sec.gowri, Icons.brightness_6_outlined, l10n.secGowri),
+                (_Sec.muhurta, Icons.alarm_on, l10n.secMuhurta),
+                (_Sec.lagna, Icons.change_history, l10n.secLagnaTable),
+                (_Sec.panchakaRahita, Icons.verified_outlined, l10n.secPanchakaRahita),
+                (_Sec.bala, Icons.balance, l10n.secBala),
+                (_Sec.panchakBhadra, Icons.warning_amber_rounded, l10n.secPanchakBhadra),
+                (_Sec.vrat, Icons.local_florist_outlined, l10n.secVrat),
+                (_Sec.festivals, Icons.celebration_outlined, l10n.secFestivals),
+                (_Sec.eclipses, Icons.contrast, l10n.secEclipses),
+              ])
+                IconTile(
+                  glyph: Glyph.icon(glyph),
+                  label: label,
+                  size: 48,
+                  width: 78,
+                  selected: _sec == sec,
+                  onTap: () => setState(() => _sec = sec),
+                ),
+            ],
+          ),
         ),
         const SizedBox(height: 12),
         ...switch (_sec) {

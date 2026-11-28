@@ -9,6 +9,8 @@ import '../../charts/domain/chart_entry.dart';
 import '../../../l10n/l10n.dart';
 import '../../report/report_page.dart';
 import '../../settings/settings.dart';
+import '../../../app/icons.dart';
+import 'chart_sections.dart';
 import 'tabs/bhava_tab.dart';
 import 'tabs/chart_tab.dart';
 import 'tabs/dasha_tab.dart';
@@ -115,20 +117,18 @@ class _ChartViewPageState extends State<ChartViewPage> {
           bottom: TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,
+            labelPadding: const EdgeInsets.symmetric(horizontal: 12),
             tabs: [
-              Tab(text: context.l10n.tabChart),
-              Tab(text: context.l10n.tabPlanets),
-              Tab(text: context.l10n.tabDasha),
-              Tab(text: context.l10n.tabTransit),
-              Tab(text: context.l10n.tabVarshphal),
-              Tab(text: context.l10n.tabVargas),
-              Tab(text: context.l10n.tabStrength),
-              Tab(text: context.l10n.tabKp),
-              Tab(text: context.l10n.tabYogas),
-              Tab(text: context.l10n.tabBhava),
-              Tab(text: context.l10n.tabDetails),
-              Tab(text: context.l10n.tabFriendship),
-              Tab(text: context.l10n.tabKarakas),
+              for (final sec in ChartSection.values)
+                Tab(
+                  height: 62,
+                  iconMargin: const EdgeInsets.only(bottom: 3),
+                  icon: IconTheme.merge(
+                    data: const IconThemeData(size: 22),
+                    child: sec.glyph,
+                  ),
+                  text: sectionLabel(context, sec),
+                ),
             ],
           ),
         ),

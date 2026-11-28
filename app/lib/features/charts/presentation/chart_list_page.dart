@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/icons.dart';
+
 import '../../../app/router.dart';
 import '../../../app/services.dart';
 import '../../../core/format/formatters.dart';
@@ -74,16 +76,6 @@ class _ChartListView extends StatelessWidget {
         title: Text(context.l10n.chartsTitle),
         actions: [
           IconButton(
-            tooltip: context.l10n.matching,
-            icon: const Icon(Icons.favorite_border),
-            onPressed: () => context.push(Routes.matching),
-          ),
-          IconButton(
-            tooltip: context.l10n.panchang,
-            icon: const Icon(Icons.calendar_month_outlined),
-            onPressed: () => context.push(Routes.panchang),
-          ),
-          IconButton(
             tooltip: context.l10n.settings,
             icon: const Icon(Icons.tune),
             onPressed: () => context.push(Routes.settings),
@@ -108,37 +100,97 @@ class _ChartListView extends StatelessWidget {
         icon: const Icon(Icons.add),
         label: Text(context.l10n.newChart),
       ),
-      body: BlocBuilder<ChartListCubit, ChartListState>(
-        builder: (context, state) {
-          if (state.error != null) {
-            return Center(
-              child: Text(context.l10n.loadChartsError('${state.error}')),
-            );
-          }
-          final charts = state.charts;
-          if (charts == null) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (charts.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(
-                  state.query.isEmpty
-                      ? context.l10n.noChartsYet
-                      : context.l10n.noChartMatches(state.query),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            );
-          }
-          return ListView.separated(
-            padding: const EdgeInsets.only(bottom: 96),
-            itemCount: charts.length,
-            separatorBuilder: (_, _) => const Divider(height: 1),
-            itemBuilder: (context, i) => _ChartTile(chart: charts[i]),
+      body: Column(
+        children: [
+          const _QuickTiles(),
+          Expanded(child: _list()),
+        ],
+      ),
+    );
+  }
+
+  Widget _list() {
+    return BlocBuilder<ChartListCubit, ChartListState>(
+      builder: (context, state) {
+        if (state.error != null) {
+          return Center(
+            child: Text(context.l10n.loadChartsError('${state.error}')),
           );
-        },
+        }
+        final charts = state.charts;
+        if (charts == null) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (charts.isEmpty) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Text(
+                state.query.isEmpty
+                    ? context.l10n.noChartsYet
+                    : context.l10n.noChartMatches(state.query),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          );
+        }
+        return ListView.separated(
+          padding: const EdgeInsets.only(bottom: 96),
+          itemCount: charts.length,
+          separatorBuilder: (_, _) => const Divider(height: 1),
+          itemBuilder: (context, i) => _ChartTile(chart: charts[i]),
+        );
+      },
+    );
+  }
+}
+
+/// AstroSage-style row of big icons for the main tools.
+class _QuickTiles extends StatelessWidget {
+  const _QuickTiles();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Material(
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final tiles = [
+              (const Glyph.kundli(), l10n.newChart, Routes.newChart),
+              (
+                const Glyph.icon(Icons.favorite),
+                l10n.matching,
+                Routes.matching,
+              ),
+              (
+                const Glyph.icon(Icons.calendar_month),
+                l10n.panchang,
+                Routes.panchang,
+              ),
+              (
+                const Glyph.icon(Icons.settings),
+                l10n.settings,
+                Routes.settings,
+              ),
+            ];
+            final w = box.maxWidth / tiles.length;
+            return Row(
+              children: [
+                for (final (g, label, route) in tiles)
+                  IconTile(
+                    glyph: g,
+                    label: label,
+                    width: w,
+                    size: 58,
+                    onTap: () => context.push(route),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
