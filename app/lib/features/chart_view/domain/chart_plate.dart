@@ -50,7 +50,11 @@ class PlateItem {
     this.exalted = false,
     this.debilitated = false,
     this.transit = false,
+    this.text,
   });
+
+  /// A ready label for points that are not grahas (upagrahas, arudhas).
+  final String? text;
 
   /// Drawn as a transiting planet (different colour, ▸ prefix).
   final bool transit;

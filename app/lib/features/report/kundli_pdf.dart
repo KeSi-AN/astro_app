@@ -515,8 +515,8 @@ class _Builder {
     final path = vim.pathAt(now, depth: 3);
     const gap = 8.0;
     const w = (contentWidth - 2 * gap) / 3;
-    pw.Widget block(DashaPeriod<Object> maha) {
-      final subs = vim.subPeriods(maha);
+    pw.Widget block(DashaPeriod<Object> maha, [DashaSystem<Object>? of]) {
+      final subs = (of ?? vim).subPeriods(maha);
       final running = subs.indexWhere((p) => p.contains(now));
       return pw.SizedBox(
         width: w,
@@ -619,6 +619,25 @@ class _Builder {
           ),
         ],
       ),
+      // Antardashas of Yogini and Chara, three mahadashas per row.
+      for (final (title, sys, list) in [
+        ('${l10n.yoginiDasha} · ${t.dashaLevel(2)}', yog, yogMahas),
+        ('${l10n.charaDasha} · ${t.dashaLevel(2)}', chara, charaMahas),
+      ]) ...[
+        r.heading(title),
+        for (var n = 0; n < list.length; n += 3)
+          pw.Padding(
+            padding: const pw.EdgeInsets.only(bottom: gap),
+            child: pw.Row(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              children: [
+                for (var j = n; j < n + 3; j++)
+                  j < list.length ? block(list[j], sys) : pw.SizedBox(width: w),
+              ],
+            ),
+          ),
+      ],
       ..._otherDashas(),
     ];
   }

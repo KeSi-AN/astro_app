@@ -684,6 +684,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashaHint => 'Tap a period to open its sub-periods.';
 
   @override
+  String get currentDasha => 'Running dasha';
+
+  @override
+  String get dashaViewTable => 'Antardasha table';
+
+  @override
+  String get dashaViewTree => 'Open by tap';
+
+  @override
+  String get dashaTableHint =>
+      'Every mahadasha with all its antardashas. Tap an antardasha to see its pratyantar, sookshma and prana dashas.';
+
+  @override
+  String get dashaTreeHint =>
+      'Tap a mahadasha to open its antardashas, then tap again for pratyantar, sookshma and prana.';
+
+  @override
+  String subPeriodsOf(Object chain) {
+    return 'Sub-periods of $chain';
+  }
+
+  @override
+  String get beforeBirth => 'before birth';
+
+  @override
   String get dashaYearSetting => 'Dasha year';
 
   @override
@@ -1351,6 +1376,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tabTransit => 'Transit';
+
+  @override
+  String get tabVarshphal => 'Varshphal';
+
+  @override
+  String varshaYear(Object from, Object to, Object age) {
+    return 'Year $from–$to · age $age';
+  }
+
+  @override
+  String get varshaPravesh => 'Varsha pravesh';
+
+  @override
+  String get varshaKundli => 'Varsha kundli';
+
+  @override
+  String get varshaLagna => 'Varsha lagna';
+
+  @override
+  String get dayOrNight => 'Day / night';
+
+  @override
+  String get dayWord => 'Day';
+
+  @override
+  String get nightWord => 'Night';
+
+  @override
+  String get muntha => 'Muntha';
+
+  @override
+  String munthaValue(Object sign, Object house, Object lord) {
+    return '$sign · house $house · lord $lord';
+  }
+
+  @override
+  String get panchadhikari => 'Panchadhikari (five office-holders of the year)';
+
+  @override
+  String get officeMunthesh => 'Munthesh (lord of Muntha)';
+
+  @override
+  String get officeJanmaLagnesh => 'Janma lagnesh';
+
+  @override
+  String get officeVarshaLagnesh => 'Varsha lagnesh';
+
+  @override
+  String get officeTriRashiPati => 'Tri-rashi pati';
+
+  @override
+  String get officeDinaRatriPati => 'Dina-ratri pati';
+
+  @override
+  String get muddaDasha => 'Mudda dasha';
+
+  @override
+  String get varshphalNote =>
+      'Tajik annual chart for the moment the Sun returns to its birth longitude, cast at the birth place. The year lord (Varshesh), Tajik yogas and sahams are not calculated yet.';
 
   @override
   String transitOn(Object date) {

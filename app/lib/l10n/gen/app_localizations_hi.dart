@@ -683,6 +683,31 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dashaHint => 'उप-दशाएँ देखने के लिए दशा पर टैप करें।';
 
   @override
+  String get currentDasha => 'चल रही दशा';
+
+  @override
+  String get dashaViewTable => 'अंतर्दशा तालिका';
+
+  @override
+  String get dashaViewTree => 'टैप करके खोलें';
+
+  @override
+  String get dashaTableHint =>
+      'हर महादशा के साथ उसकी सभी अंतर्दशाएँ। प्रत्यंतर, सूक्ष्म और प्राण दशा देखने के लिए अंतर्दशा पर टैप करें।';
+
+  @override
+  String get dashaTreeHint =>
+      'महादशा पर टैप करें — अंतर्दशाएँ खुलेंगी; फिर टैप करें — प्रत्यंतर, सूक्ष्म और प्राण दशा।';
+
+  @override
+  String subPeriodsOf(Object chain) {
+    return '$chain की उप-दशाएँ';
+  }
+
+  @override
+  String get beforeBirth => 'जन्म से पहले';
+
+  @override
   String get dashaYearSetting => 'दशा वर्ष';
 
   @override
@@ -1349,6 +1374,65 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tabTransit => 'गोचर';
+
+  @override
+  String get tabVarshphal => 'वर्षफल';
+
+  @override
+  String varshaYear(Object from, Object to, Object age) {
+    return 'वर्ष $from–$to · आयु $age';
+  }
+
+  @override
+  String get varshaPravesh => 'वर्ष प्रवेश';
+
+  @override
+  String get varshaKundli => 'वर्ष कुंडली';
+
+  @override
+  String get varshaLagna => 'वर्ष लग्न';
+
+  @override
+  String get dayOrNight => 'दिन / रात्रि';
+
+  @override
+  String get dayWord => 'दिन';
+
+  @override
+  String get nightWord => 'रात्रि';
+
+  @override
+  String get muntha => 'मुंथा';
+
+  @override
+  String munthaValue(Object sign, Object house, Object lord) {
+    return '$sign · $house भाव · स्वामी $lord';
+  }
+
+  @override
+  String get panchadhikari => 'पंचाधिकारी (वर्ष के पाँच अधिकारी)';
+
+  @override
+  String get officeMunthesh => 'मुंथेश';
+
+  @override
+  String get officeJanmaLagnesh => 'जन्म लग्नेश';
+
+  @override
+  String get officeVarshaLagnesh => 'वर्ष लग्नेश';
+
+  @override
+  String get officeTriRashiPati => 'त्रिराशि पति';
+
+  @override
+  String get officeDinaRatriPati => 'दिन-रात्रि पति';
+
+  @override
+  String get muddaDasha => 'मुद्दा दशा';
+
+  @override
+  String get varshphalNote =>
+      'ताजिक वर्ष कुंडली — जिस क्षण सूर्य जन्म के अंश पर लौटता है, जन्म स्थान के लिए। वर्षेश, ताजिक योग और सहम अभी नहीं जोड़े गए हैं।';
 
   @override
   String transitOn(Object date) {

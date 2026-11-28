@@ -316,6 +316,18 @@
     }
   },
   "dashaHint": "Tap a period to open its sub-periods.",
+  "currentDasha": "Running dasha",
+  "dashaViewTable": "Antardasha table",
+  "dashaViewTree": "Open by tap",
+  "dashaTableHint": "Every mahadasha with all its antardashas. Tap an antardasha to see its pratyantar, sookshma and prana dashas.",
+  "dashaTreeHint": "Tap a mahadasha to open its antardashas, then tap again for pratyantar, sookshma and prana.",
+  "subPeriodsOf": "Sub-periods of {chain}",
+  "@subPeriodsOf": {
+    "placeholders": {
+      "chain": {}
+    }
+  },
+  "beforeBirth": "before birth",
   "dashaYearSetting": "Dasha year",
   "charaNote": "Chara dasha per K.N. Rao: sequence runs {direction} from the lagna; antardashas start from the next sign.",
   "@charaNote": {
@@ -606,6 +618,38 @@
   },
   "matchingNote": "Ashtakoota per Muhurta Chintamani. Counts are from the Moon's sign and nakshatra. Cancellations are shown as notes; the score is not changed.",
   "tabTransit": "Transit",
+  "tabVarshphal": "Varshphal",
+  "varshaYear": "Year {from}–{to} · age {age}",
+  "@varshaYear": {
+    "placeholders": {
+      "from": {},
+      "to": {},
+      "age": {}
+    }
+  },
+  "varshaPravesh": "Varsha pravesh",
+  "varshaKundli": "Varsha kundli",
+  "varshaLagna": "Varsha lagna",
+  "dayOrNight": "Day / night",
+  "dayWord": "Day",
+  "nightWord": "Night",
+  "muntha": "Muntha",
+  "munthaValue": "{sign} · house {house} · lord {lord}",
+  "@munthaValue": {
+    "placeholders": {
+      "sign": {},
+      "house": {},
+      "lord": {}
+    }
+  },
+  "panchadhikari": "Panchadhikari (five office-holders of the year)",
+  "officeMunthesh": "Munthesh (lord of Muntha)",
+  "officeJanmaLagnesh": "Janma lagnesh",
+  "officeVarshaLagnesh": "Varsha lagnesh",
+  "officeTriRashiPati": "Tri-rashi pati",
+  "officeDinaRatriPati": "Dina-ratri pati",
+  "muddaDasha": "Mudda dasha",
+  "varshphalNote": "Tajik annual chart for the moment the Sun returns to its birth longitude, cast at the birth place. The year lord (Varshesh), Tajik yogas and sahams are not calculated yet.",
   "transitOn": "Transits on {date}",
   "@transitOn": {
     "placeholders": {

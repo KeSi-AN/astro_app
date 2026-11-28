@@ -152,7 +152,7 @@ class ChartPainter extends CustomPainter {
 
     // Planet labels.
     for (final l in layoutLabels(cells, s, style)) {
-      final isLagna = l.item.graha == null;
+      final isLagna = l.item.graha == null && l.item.text == null;
       final crowded = l.rect.height < s * 0.045;
       final fs = (crowded ? l.rect.height * 0.85 : s * 0.037).clamp(7.0, 16.0);
       final color = isLagna
@@ -166,11 +166,12 @@ class ChartPainter extends CustomPainter {
       }
       _text(
         canvas,
-        l.item.labelWith(
-          l.item.graha == null
-              ? terms.lagnaShort
-              : terms.grahaShort(l.item.graha!),
-        ),
+        l.item.text ??
+            l.item.labelWith(
+              l.item.graha == null
+                  ? terms.lagnaShort
+                  : terms.grahaShort(l.item.graha!),
+            ),
         l.rect.center,
         fs.toDouble(),
         color,

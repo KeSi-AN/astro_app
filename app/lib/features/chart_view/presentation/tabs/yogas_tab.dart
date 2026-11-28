@@ -5,15 +5,24 @@ import '../../../../app/theme.dart';
 import '../../../../l10n/l10n.dart';
 import 'dasha_tab.dart' show dateOfJd, jdOf;
 import '../../domain/report_rows.dart';
+import '../../domain/chart_plate.dart';
+import '../chart_geometry.dart';
+import '../chart_painter.dart';
 import 'table_widgets.dart';
 
 enum _Sec { yogas, sadeSati, avastha, upagraha, arudha, navatara }
 
 /// Yogas and doshas, Sade Sati, avasthas, upagrahas, arudhas, navatara.
 class YogasTab extends StatefulWidget {
-  const YogasTab({super.key, required this.analysis, required this.ephemeris});
+  const YogasTab({
+    super.key,
+    required this.analysis,
+    required this.ephemeris,
+    this.chartStyle = ChartStyle.north,
+  });
   final ChartAnalysis analysis;
   final Ephemeris ephemeris;
+  final ChartStyle chartStyle;
 
   @override
   State<YogasTab> createState() => _YogasTabState();
@@ -223,6 +232,15 @@ class _YogasTabState extends State<YogasTab>
     final t = context.terms;
     final u = upagrahas(widget.analysis, widget.ephemeris);
     return [
+      _pointsChart(context, l10n.secUpagraha, [
+        for (final e in u.entries)
+          (
+            Rashi.ofLongitude(e.value),
+            '${_abbr(t.upagraha(e.key))} '
+                '${(norm360(e.value) % 30).floor().toString().padLeft(2, '0')}',
+          ),
+      ]),
+      const SizedBox(height: 12),
       GridTable(
         header: [l10n.colPlanet, l10n.sign, l10n.colDegree, l10n.colNakshatra],
         rows: [
@@ -247,6 +265,11 @@ class _YogasTabState extends State<YogasTab>
     final ar = arudhas(widget.analysis.chart);
     final lagna = widget.analysis.chart.lagna.rashi.index;
     return [
+      _pointsChart(context, l10n.secArudha, [
+        for (var i = 0; i < 12; i++)
+          (ar[i], i == 0 ? 'AL' : (i == 11 ? 'UL' : 'A${i + 1}')),
+      ]),
+      const SizedBox(height: 12),
       GridTable(
         header: ['', l10n.sign, l10n.colHouse],
         rows: [
@@ -289,5 +312,47 @@ class _YogasTabState extends State<YogasTab>
       ),
       Text('', style: style),
     ];
+  }
+
+  /// A chart with the lagna and named points (upagrahas or arudhas).
+  Widget _pointsChart(
+    BuildContext context,
+    String title,
+    List<(Rashi, String)> points,
+  ) {
+    final chart = widget.analysis.chart;
+    final asc = chart.lagna.rashi;
+    final bySign = <Rashi, List<PlateItem>>{
+      asc: [PlateItem(graha: null, degree: chart.lagna.degreeInSign.floor())],
+    };
+    for (final (sign, label) in points) {
+      bySign.putIfAbsent(sign, () => []).add(
+        PlateItem(graha: null, degree: 0, text: label),
+      );
+    }
+    final plate = ChartPlate(
+      title: title,
+      ascendantSign: asc,
+      houses: [
+        for (var h = 1; h <= 12; h++)
+          PlateHouse(
+            number: h,
+            sign: Rashi.values[(asc.index + h - 1) % 12],
+            items: bySign[Rashi.values[(asc.index + h - 1) % 12]] ?? const [],
+          ),
+      ],
+    );
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: ChartWidget(plate: plate, style: widget.chartStyle, title: title),
+      ),
+    );
+  }
+
+  /// First three letters (graphemes) of a name, for crowded chart cells.
+  String _abbr(String name) {
+    final c = name.characters;
+    return c.length <= 4 ? name : c.take(3).toString();
   }
 }

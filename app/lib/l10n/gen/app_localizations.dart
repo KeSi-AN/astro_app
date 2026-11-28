@@ -1322,6 +1322,48 @@ abstract class AppLocalizations {
   /// **'Tap a period to open its sub-periods.'**
   String get dashaHint;
 
+  /// No description provided for @currentDasha.
+  ///
+  /// In en, this message translates to:
+  /// **'Running dasha'**
+  String get currentDasha;
+
+  /// No description provided for @dashaViewTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Antardasha table'**
+  String get dashaViewTable;
+
+  /// No description provided for @dashaViewTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Open by tap'**
+  String get dashaViewTree;
+
+  /// No description provided for @dashaTableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every mahadasha with all its antardashas. Tap an antardasha to see its pratyantar, sookshma and prana dashas.'**
+  String get dashaTableHint;
+
+  /// No description provided for @dashaTreeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a mahadasha to open its antardashas, then tap again for pratyantar, sookshma and prana.'**
+  String get dashaTreeHint;
+
+  /// No description provided for @subPeriodsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-periods of {chain}'**
+  String subPeriodsOf(Object chain);
+
+  /// No description provided for @beforeBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'before birth'**
+  String get beforeBirth;
+
   /// No description provided for @dashaYearSetting.
   ///
   /// In en, this message translates to:
@@ -2563,6 +2605,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transit'**
   String get tabTransit;
+
+  /// No description provided for @tabVarshphal.
+  ///
+  /// In en, this message translates to:
+  /// **'Varshphal'**
+  String get tabVarshphal;
+
+  /// No description provided for @varshaYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year {from}–{to} · age {age}'**
+  String varshaYear(Object from, Object to, Object age);
+
+  /// No description provided for @varshaPravesh.
+  ///
+  /// In en, this message translates to:
+  /// **'Varsha pravesh'**
+  String get varshaPravesh;
+
+  /// No description provided for @varshaKundli.
+  ///
+  /// In en, this message translates to:
+  /// **'Varsha kundli'**
+  String get varshaKundli;
+
+  /// No description provided for @varshaLagna.
+  ///
+  /// In en, this message translates to:
+  /// **'Varsha lagna'**
+  String get varshaLagna;
+
+  /// No description provided for @dayOrNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Day / night'**
+  String get dayOrNight;
+
+  /// No description provided for @dayWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get dayWord;
+
+  /// No description provided for @nightWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get nightWord;
+
+  /// No description provided for @muntha.
+  ///
+  /// In en, this message translates to:
+  /// **'Muntha'**
+  String get muntha;
+
+  /// No description provided for @munthaValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{sign} · house {house} · lord {lord}'**
+  String munthaValue(Object sign, Object house, Object lord);
+
+  /// No description provided for @panchadhikari.
+  ///
+  /// In en, this message translates to:
+  /// **'Panchadhikari (five office-holders of the year)'**
+  String get panchadhikari;
+
+  /// No description provided for @officeMunthesh.
+  ///
+  /// In en, this message translates to:
+  /// **'Munthesh (lord of Muntha)'**
+  String get officeMunthesh;
+
+  /// No description provided for @officeJanmaLagnesh.
+  ///
+  /// In en, this message translates to:
+  /// **'Janma lagnesh'**
+  String get officeJanmaLagnesh;
+
+  /// No description provided for @officeVarshaLagnesh.
+  ///
+  /// In en, this message translates to:
+  /// **'Varsha lagnesh'**
+  String get officeVarshaLagnesh;
+
+  /// No description provided for @officeTriRashiPati.
+  ///
+  /// In en, this message translates to:
+  /// **'Tri-rashi pati'**
+  String get officeTriRashiPati;
+
+  /// No description provided for @officeDinaRatriPati.
+  ///
+  /// In en, this message translates to:
+  /// **'Dina-ratri pati'**
+  String get officeDinaRatriPati;
+
+  /// No description provided for @muddaDasha.
+  ///
+  /// In en, this message translates to:
+  /// **'Mudda dasha'**
+  String get muddaDasha;
+
+  /// No description provided for @varshphalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajik annual chart for the moment the Sun returns to its birth longitude, cast at the birth place. The year lord (Varshesh), Tajik yogas and sahams are not calculated yet.'**
+  String get varshphalNote;
 
   /// No description provided for @transitOn.
   ///
