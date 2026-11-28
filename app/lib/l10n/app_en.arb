@@ -649,6 +649,7 @@
   "officeTriRashiPati": "Tri-rashi pati",
   "officeDinaRatriPati": "Dina-ratri pati",
   "muddaDasha": "Mudda dasha",
+  "muddaHint": "Tap a period to see its antardashas (Vimshottari order, sized to this year).",
   "varshphalNote": "Tajik annual chart for the moment the Sun returns to its birth longitude, cast at the birth place. The year lord (Varshesh), Tajik yogas and sahams are not calculated yet.",
   "transitOn": "Transits on {date}",
   "@transitOn": {

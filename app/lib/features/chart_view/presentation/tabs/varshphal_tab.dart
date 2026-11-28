@@ -176,7 +176,7 @@ class _VarshphalTabState extends State<VarshphalTab>
         ),
         Text(l10n.muddaDasha, style: theme.textTheme.titleSmall),
         const SizedBox(height: 4),
-        Text(l10n.dashaTreeHint, style: theme.textTheme.bodySmall),
+        Text(l10n.muddaHint, style: theme.textTheme.bodySmall),
         const SizedBox(height: 4),
         for (final (i, p) in v.mudda.indexed) ...[
           _row(context, p, mono, now, date, i, isOpen: _open.contains(i)),

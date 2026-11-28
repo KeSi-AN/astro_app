@@ -2708,6 +2708,12 @@ abstract class AppLocalizations {
   /// **'Mudda dasha'**
   String get muddaDasha;
 
+  /// No description provided for @muddaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a period to see its antardashas (Vimshottari order, sized to this year).'**
+  String get muddaHint;
+
   /// No description provided for @varshphalNote.
   ///
   /// In en, this message translates to:
