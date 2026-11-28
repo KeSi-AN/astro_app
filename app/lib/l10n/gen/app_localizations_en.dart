@@ -1433,6 +1433,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get muddaDasha => 'Mudda dasha';
 
   @override
+  String get muddaHint =>
+      'Tap a period to see its antardashas (Vimshottari order, sized to this year).';
+
+  @override
   String get varshphalNote =>
       'Tajik annual chart for the moment the Sun returns to its birth longitude, cast at the birth place. The year lord (Varshesh), Tajik yogas and sahams are not calculated yet.';
 

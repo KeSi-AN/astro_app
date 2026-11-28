@@ -1431,6 +1431,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get muddaDasha => 'मुद्दा दशा';
 
   @override
+  String get muddaHint =>
+      'अंतर्दशाएँ देखने के लिए दशा पर टैप करें (विंशोत्तरी क्रम, इसी वर्ष के अनुपात में)।';
+
+  @override
   String get varshphalNote =>
       'ताजिक वर्ष कुंडली — जिस क्षण सूर्य जन्म के अंश पर लौटता है, जन्म स्थान के लिए। वर्षेश, ताजिक योग और सहम अभी नहीं जोड़े गए हैं।';
 
